@@ -1,0 +1,29 @@
+"""프로젝트 공통 설정."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+FAQ_PATH = DATA_DIR / "faq.json"
+RETRIEVAL_EVAL_PATH = DATA_DIR / "retrieval_eval.json"
+REPORTS_DIR = ROOT / "reports"
+
+# 학습 데이터: build_dataset.py가 원본 파일들을 검증·병합해 TRAIN_PATH를 만든다.
+TRAIN_DIR = DATA_DIR / "train"
+TRAIN_SOURCES = {
+    "seed_v1": TRAIN_DIR / "seed_v1.csv",            # 초기 데이터 84건 (AI 생성)
+    "synthetic_v2": TRAIN_DIR / "synthetic_v2.csv",  # 말투·시나리오를 지정해 만든 합성 데이터 (AI 생성)
+}
+TRAIN_PATH = TRAIN_DIR / "tickets.csv"
+
+# 평가 데이터: 학습 데이터와 출처가 다른 데이터만 둔다. local/ 아래는 공개하지 않는다.
+EVAL_DIR = DATA_DIR / "eval"
+EVAL_LOCAL_DIR = EVAL_DIR / "local"
+
+GAME_NAME = "스타폴 아레나"  # 포트폴리오용 가상 게임 (실존 게임·회사 데이터 미사용)
+
+CATEGORIES = ["계정·보안", "결제·환불", "버그·오류", "제재·신고", "게임플레이·밸런스", "기타"]
+URGENCIES = ["높음", "보통", "낮음"]
+STYLES = ["기본", "정중", "구어체", "불만", "짧음", "오타·붙여쓰기", "장문"]
+
+# LLM 모드에서 사용할 Claude 모델
+CLAUDE_MODEL = "claude-opus-5-5"

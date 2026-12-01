@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+.streamlit/secrets.toml
+
+# 다른 사람이 쓴 글(공개 리뷰 등)로 만든 평가셋은 공개하지 않는다
+data/eval/local/*
+!data/eval/local/.gitkeep

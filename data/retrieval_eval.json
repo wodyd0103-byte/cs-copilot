@@ -1,0 +1,22 @@
+[
+  {"query": "제 계정에 모르는 사람이 접속했어요", "expected": "FAQ-001"},
+  {"query": "비밀번호 재설정 메일이 안 와요", "expected": "FAQ-002"},
+  {"query": "휴대폰 바꿔서 인증 앱을 못 써요", "expected": "FAQ-003"},
+  {"query": "닉네임 변경권 사용법", "expected": "FAQ-004"},
+  {"query": "돈은 나갔는데 재화 지급이 안 됐어요", "expected": "FAQ-005"},
+  {"query": "안 쓴 상품 청약 철회하고 싶어요", "expected": "FAQ-006"},
+  {"query": "카드 결제가 두 번 됐어요", "expected": "FAQ-007"},
+  {"query": "자녀가 허락 없이 결제했어요", "expected": "FAQ-008"},
+  {"query": "실행하면 바로 튕겨요", "expected": "FAQ-009"},
+  {"query": "핑이 너무 높아요", "expected": "FAQ-010"},
+  {"query": "버그 제보하려면 뭘 보내야 하나요", "expected": "FAQ-011"},
+  {"query": "보상 아이템이 우편함에 없어요", "expected": "FAQ-012"},
+  {"query": "정지 사유 확인하고 이의 신청하고 싶어요", "expected": "FAQ-013"},
+  {"query": "욕하는 플레이어 신고 방법", "expected": "FAQ-014"},
+  {"query": "핵 쓰는 사람 신고", "expected": "FAQ-015"},
+  {"query": "MMR 때문에 랭크 점수가 적게 올라요", "expected": "FAQ-016"},
+  {"query": "캐릭터가 너무 세요 밸런스 의견", "expected": "FAQ-017"},
+  {"query": "매칭 대기 시간이 길어요", "expected": "FAQ-018"},
+  {"query": "이벤트 기간 언제까지예요", "expected": "FAQ-019"},
+  {"query": "계정 탈퇴 유예 기간", "expected": "FAQ-020"}
+]
