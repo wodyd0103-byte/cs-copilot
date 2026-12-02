@@ -1,4 +1,4 @@
-from cs_copilot import rules
+from cs_copilot import rules, tickets
 from cs_copilot.pipeline import CSCopilot
 
 copilot = CSCopilot()
@@ -29,6 +29,15 @@ def test_llm_falls_back_without_key(monkeypatch):
     r = copilot.analyze("게임이 계속 튕겨요", use_llm=True)
     assert r.mode == "offline"
     assert r.warnings
+
+
+def test_brand_specific_faq_and_greeting():
+    brands = tickets.load_brands()
+    mobile = copilot.analyze("앱스토어에서 산 패키지 환불받고 싶어요", brand=brands["starfall_mobile"])
+    assert mobile.faqs[0].id == "FAQ-021"
+    assert mobile.answer_draft.startswith("안녕하세요, 고객님. 스타폴 아레나 모바일 고객지원팀입니다.")
+    pc_hits = copilot.retriever.search("앱스토어에서 산 패키지 환불받고 싶어요", top_k=22, brand="starfall_pc")
+    assert "FAQ-021" not in [h.id for h in pc_hits], "PC 브랜드에는 모바일 전용 FAQ가 나오면 안 된다"
 
 
 def test_frustration_score():

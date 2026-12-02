@@ -4,16 +4,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 FAQ_PATH = DATA_DIR / "faq.json"
+BRANDS_PATH = DATA_DIR / "brands.json"  # 브랜드 정의
+FORMS_PATH = DATA_DIR / "forms.json"    # 문의 양식과 양식별 입력 항목
 RETRIEVAL_EVAL_PATH = DATA_DIR / "retrieval_eval.json"
 REPORTS_DIR = ROOT / "reports"
 
-# 학습 데이터: build_dataset.py가 원본 파일들을 검증·병합해 TRAIN_PATH를 만든다.
+# 학습 데이터: build_dataset.py가 원본 파일들을 검증·병합하고 티켓 형식으로 만들어 TRAIN_PATH에 저장한다.
 TRAIN_DIR = DATA_DIR / "train"
 TRAIN_SOURCES = {
     "seed_v1": TRAIN_DIR / "seed_v1.csv",            # 초기 데이터 84건 (AI 생성)
     "synthetic_v2": TRAIN_DIR / "synthetic_v2.csv",  # 말투·시나리오를 지정해 만든 합성 데이터 (AI 생성)
 }
-TRAIN_PATH = TRAIN_DIR / "tickets.csv"
+TRAIN_PATH = TRAIN_DIR / "tickets.jsonl"  # 티켓 한 건이 한 줄 (JSON Lines)
 
 # 평가 데이터: 학습 데이터와 출처가 다른 데이터만 둔다. local/ 아래는 공개하지 않는다.
 EVAL_DIR = DATA_DIR / "eval"

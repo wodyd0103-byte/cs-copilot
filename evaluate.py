@@ -15,10 +15,10 @@ import pandas as pd
 
 from cs_copilot import rules
 from cs_copilot.classifier import build_text_model
-from cs_copilot.config import (DATA_DIR, EVAL_DIR, EVAL_LOCAL_DIR, REPORTS_DIR, RETRIEVAL_EVAL_PATH, STYLES,
-                               TRAIN_PATH)
+from cs_copilot.config import DATA_DIR, EVAL_DIR, EVAL_LOCAL_DIR, REPORTS_DIR, RETRIEVAL_EVAL_PATH, STYLES
 from cs_copilot.retriever import FAQRetriever
 from cs_copilot.textml import accuracy, cross_val_predict, macro_f1, per_class_scores, stratified_kfold
+from cs_copilot.tickets import load_tickets, to_frame
 
 LEARNING_CURVE_SIZES = (10, 20, 30, 40, 50)  # 유형당 학습 건수
 LEARNING_CURVE_SEEDS = (0, 1, 2)
@@ -110,7 +110,7 @@ def eval_retrieval() -> dict:
         cases = json.load(f)
     hit1 = hit3 = mrr = 0.0
     for c in cases:
-        ids = [h.id for h in retriever.search(c["query"], top_k=len(retriever.faqs))]
+        ids = [h.id for h in retriever.search(c["query"], top_k=len(retriever.faqs), brand=c.get("brand"))]
         rank = ids.index(c["expected"]) + 1
         hit1 += rank == 1
         hit3 += rank <= 3
@@ -124,7 +124,7 @@ def pct(x: float) -> str:
 
 
 def main():
-    df = pd.read_csv(TRAIN_PATH)
+    df = to_frame(load_tickets())
     cv = eval_cross_validation(df)
     curve = eval_learning_curve(df)
     ext = eval_external(df)

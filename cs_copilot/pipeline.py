@@ -40,8 +40,8 @@ class AnalysisResult:
     warnings: list[str] = field(default_factory=list)
 
 
-def offline_answer(category: str, urgency: str, faq: FAQHit) -> str:
-    lines = [f"안녕하세요, 고객님. {GAME_NAME} 고객지원팀입니다.", EMPATHY.get(category, EMPATHY["기타"]), ""]
+def offline_answer(category: str, urgency: str, faq: FAQHit, brand_name: str = GAME_NAME) -> str:
+    lines = [f"안녕하세요, 고객님. {brand_name} 고객지원팀입니다.", EMPATHY.get(category, EMPATHY["기타"]), ""]
     if urgency == "높음":
         lines += ["말씀해 주신 내용은 담당자가 우선적으로 확인하겠습니다.", ""]
     lines += [faq.content, "", "추가로 궁금하신 점이 있으시면 언제든 문의해 주세요. 감사합니다."]
@@ -53,10 +53,12 @@ class CSCopilot:
         self.classifier = classifier or TicketClassifier.from_default_data()
         self.retriever = retriever or FAQRetriever.from_default_data()
 
-    def analyze(self, text: str, use_llm: bool = False) -> AnalysisResult:
+    def analyze(self, text: str, use_llm: bool = False, brand: dict | None = None) -> AnalysisResult:
+        """brand(브랜드 정의)를 주면 그 브랜드의 FAQ만 찾고, 답변 인사말에 브랜드 이름을 쓴다."""
         text = text.strip()
+        brand_name = brand["name"] if brand else GAME_NAME
         pred = self.classifier.predict(text)
-        faqs = self.retriever.search(text, top_k=3, category=pred.category)
+        faqs = self.retriever.search(text, top_k=3, category=pred.category, brand=brand["id"] if brand else None)
         f_score = rules.frustration_score(text)
 
         result = AnalysisResult(
@@ -68,13 +70,13 @@ class CSCopilot:
             frustration=f_score,
             frustration_level=rules.frustration_label(f_score),
             faqs=faqs,
-            answer_draft=offline_answer(pred.category, pred.urgency, faqs[0]),
+            answer_draft=offline_answer(pred.category, pred.urgency, faqs[0], brand_name),
             needs_human=pred.category in HUMAN_REVIEW_CATEGORIES or pred.urgency == "높음",
         )
 
         if use_llm:
             try:
-                out = llm.analyze_with_claude(text, faqs)
+                out = llm.analyze_with_claude(text, faqs, brand_name)
                 result.category = out["category"]
                 # 규칙상 치명적 문의는 LLM 판단과 관계없이 '높음' 유지 (안전장치)
                 result.urgency = "높음" if rules.is_critical(text) else out["urgency"]

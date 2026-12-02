@@ -8,8 +8,8 @@ from dataclasses import dataclass
 import pandas as pd
 
 from . import rules
-from .config import TRAIN_PATH
 from .textml import TextClassifier
+from .tickets import load_tickets, to_frame
 
 
 def build_text_model() -> TextClassifier:
@@ -38,8 +38,8 @@ class TicketClassifier:
 
     @classmethod
     def from_default_data(cls) -> "TicketClassifier":
-        df = pd.read_csv(TRAIN_PATH)
-        return cls().fit(df)
+        # 문의 내용(text)만 학습에 쓴다. 브랜드·양식·메타데이터는 합성이라 넣으면 정답이 새어 들어간다.
+        return cls().fit(to_frame(load_tickets()))
 
     def predict(self, text: str) -> Prediction:
         proba = self.category_model.predict_proba([text])[0]

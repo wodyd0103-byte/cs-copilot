@@ -1,0 +1,86 @@
+[
+  {
+    "id": "general",
+    "name": "일반 문의",
+    "categories": [],
+    "fields": []
+  },
+  {
+    "id": "account",
+    "name": "계정·로그인 문의",
+    "categories": ["계정·보안"],
+    "fields": [
+      {"key": "login_method", "label": "로그인 방식", "type": "choice", "options": [
+        {"value": "이메일", "weight": 0.7},
+        {"value": "Google", "cues": ["구글"], "weight": 0.2},
+        {"value": "Apple", "cues": ["애플"], "weight": 0.1}
+      ]}
+    ]
+  },
+  {
+    "id": "payment",
+    "name": "결제·환불 문의",
+    "categories": ["결제·환불"],
+    "fields": [
+      {"key": "payment_method", "label": "결제 수단", "type": "choice", "options": [
+        {"value": "신용카드", "cues": ["카드"], "os": ["Windows"], "weight": 0.5},
+        {"value": "휴대폰 결제", "cues": ["소액결제", "휴대폰 결제"], "os": ["Windows"], "weight": 0.2},
+        {"value": "문화상품권", "cues": ["문화상품권"], "os": ["Windows"], "weight": 0.15},
+        {"value": "계좌이체", "os": ["Windows"], "weight": 0.15},
+        {"value": "Google Play", "cues": ["구글 플레이", "구글플레이"], "os": ["Android"], "weight": 1.0},
+        {"value": "App Store", "cues": ["앱스토어"], "os": ["iOS"], "weight": 1.0}
+      ]},
+      {"key": "order_id", "label": "주문번호", "type": "order_id", "fill_rate": 0.7}
+    ]
+  },
+  {
+    "id": "bug",
+    "name": "버그·오류 제보",
+    "categories": ["버그·오류"],
+    "fields": [
+      {"key": "bug_location", "label": "발생 위치", "type": "choice", "options": [
+        {"value": "설치·실행", "cues": ["설치", "실행", "런처", "다운로드", "드라이버"], "weight": 0.2},
+        {"value": "로그인·접속", "cues": ["로그인", "접속", "서버", "연결", "핑", "렉", "끊"], "weight": 0.25},
+        {"value": "게임 중", "cues": ["게임 중", "게임하다", "스킬", "랭크", "한타", "맵", "프레임", "캐릭터"], "weight": 0.3},
+        {"value": "상점·보관함", "cues": ["상점", "보관함", "스킨", "보상", "감정표현", "칭호"], "weight": 0.1},
+        {"value": "로비·메뉴", "cues": ["로비", "목록", "설정", "팝업", "초대", "튜토리얼", "채팅"], "weight": 0.15}
+      ]},
+      {"key": "reproducible", "label": "재현 여부", "type": "choice", "options": [
+        {"value": "항상", "cues": ["계속", "매번", "자꾸", "무조건", "맨날", "항상"], "weight": 0.5},
+        {"value": "가끔", "cues": ["가끔", "갑자기"], "weight": 0.35},
+        {"value": "한 번", "weight": 0.15}
+      ]}
+    ]
+  },
+  {
+    "id": "sanction",
+    "name": "제재 이의 신청",
+    "categories": ["제재·신고"],
+    "cues": ["정지", "제재", "패널티", "채금", "탈주", "경고", "제한", "이의"],
+    "fields": [
+      {"key": "sanction_type", "label": "제재 종류", "type": "choice", "options": [
+        {"value": "영구 정지", "cues": ["영구"], "weight": 0.1},
+        {"value": "탈주 패널티", "cues": ["탈주", "닷지", "패널티"], "weight": 0.2},
+        {"value": "기간 정지", "cues": ["정지"], "weight": 0.35},
+        {"value": "채팅 금지", "cues": ["채금", "채팅"], "weight": 0.2},
+        {"value": "모름", "weight": 0.15}
+      ]}
+    ]
+  },
+  {
+    "id": "report",
+    "name": "플레이어 신고",
+    "categories": ["제재·신고"],
+    "cues": ["신고"],
+    "fields": [
+      {"key": "report_reason", "label": "신고 사유", "type": "choice", "options": [
+        {"value": "불법 프로그램", "cues": ["핵", "불법 프로그램", "에임봇", "매크로", "오토"], "weight": 0.3},
+        {"value": "욕설·혐오", "cues": ["욕", "성희롱", "인종차별", "협박", "괴롭", "소리 지르"], "weight": 0.3},
+        {"value": "고의적 방해", "cues": ["트롤", "고의", "던지", "방해", "일부러", "탈주"], "weight": 0.2},
+        {"value": "대리 게임", "cues": ["대리"], "weight": 0.1},
+        {"value": "광고·스팸", "cues": ["광고", "도배", "봇"], "weight": 0.05},
+        {"value": "기타", "weight": 0.05}
+      ]}
+    ]
+  }
+]

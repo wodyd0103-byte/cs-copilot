@@ -18,5 +18,7 @@
   {"query": "캐릭터가 너무 세요 밸런스 의견", "expected": "FAQ-017"},
   {"query": "매칭 대기 시간이 길어요", "expected": "FAQ-018"},
   {"query": "이벤트 기간 언제까지예요", "expected": "FAQ-019"},
-  {"query": "계정 탈퇴 유예 기간", "expected": "FAQ-020"}
+  {"query": "계정 탈퇴 유예 기간", "expected": "FAQ-020"},
+  {"query": "앱스토어에서 산 패키지 환불받고 싶어요", "expected": "FAQ-021", "brand": "starfall_mobile"},
+  {"query": "PC방인데 혜택 캐릭터가 안 열려요", "expected": "FAQ-022", "brand": "starfall_pc"}
 ]

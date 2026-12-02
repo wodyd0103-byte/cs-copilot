@@ -8,7 +8,9 @@ import os
 
 from .config import CATEGORIES, CLAUDE_MODEL, GAME_NAME, URGENCIES
 
-SYSTEM_PROMPT = f"""당신은 온라인 게임 '{GAME_NAME}' 고객지원팀의 상담 보조 AI입니다.
+def build_system_prompt(brand_name: str = GAME_NAME) -> str:
+    """브랜드마다 고객지원팀 이름이 다르므로 브랜드 이름을 넣어 만든다."""
+    return f"""당신은 온라인 게임 '{brand_name}' 고객지원팀의 상담 보조 AI입니다.
 상담사가 고객 문의에 빠르고 정확하게 답할 수 있도록 다음을 수행합니다.
 
 1. 문의 유형과 긴급도를 판단합니다. 계정 도용, 금전 피해, 영구 제재처럼 고객 피해가 크거나
@@ -17,7 +19,7 @@ SYSTEM_PROMPT = f"""당신은 온라인 게임 '{GAME_NAME}' 고객지원팀의 
    FAQ에 없는 보상 약속, 처리 기한, 정책은 만들어 내지 않습니다.
 3. FAQ로 해결할 수 없거나 개인정보 확인·수동 조치가 필요하면 needs_human을 true로 둡니다.
 
-답변 초안은 '안녕하세요, 고객님. {GAME_NAME} 고객지원팀입니다.'로 시작하고,
+답변 초안은 '안녕하세요, 고객님. {brand_name} 고객지원팀입니다.'로 시작하고,
 고객의 불편에 먼저 공감한 뒤 해결 방법을 단계별로 안내하세요."""
 
 OUTPUT_SCHEMA = {
@@ -44,7 +46,7 @@ def has_credentials() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
 
 
-def analyze_with_claude(ticket: str, faqs: list) -> dict:
+def analyze_with_claude(ticket: str, faqs: list, brand_name: str = GAME_NAME) -> dict:
     try:
         import anthropic
     except ImportError as e:
@@ -61,7 +63,7 @@ def analyze_with_claude(ticket: str, faqs: list) -> dict:
         response = client.beta.messages.create(
             model=CLAUDE_MODEL,
             max_tokens=4000,
-            system=SYSTEM_PROMPT,
+            system=build_system_prompt(brand_name),
             messages=[{"role": "user", "content": user_msg}],
             output_config={
                 "effort": "medium",
