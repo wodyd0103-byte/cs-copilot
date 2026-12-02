@@ -3,7 +3,7 @@
 한국어는 띄어쓰기·조사 변형이 많아서 형태소 분석기 없이도 잘 동작하도록
 문자 단위 n-gram TF-IDF + 로지스틱 회귀를 사용한다.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import pandas as pd
 
@@ -22,6 +22,7 @@ class Prediction:
     category_confidence: float
     urgency: str
     urgency_source: str  # "model" 또는 "rule"
+    category_probs: dict[str, float] = field(default_factory=dict)  # 유형별 확률 (FAQ 검색에 사용)
 
 
 class TicketClassifier:
@@ -49,7 +50,8 @@ class TicketClassifier:
         source = "model"
         if rules.is_critical(text) and urgency != "높음":
             urgency, source = "높음", "rule"
-        return Prediction(category, float(proba[idx]), urgency, source)
+        probs = {c: float(p) for c, p in zip(self.category_model.classes_, proba)}
+        return Prediction(category, float(proba[idx]), urgency, source, probs)
 
     def predict_many(self, texts) -> pd.DataFrame:
         rows = [self.predict(t) for t in texts]

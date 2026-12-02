@@ -31,6 +31,21 @@ def test_llm_falls_back_without_key(monkeypatch):
     assert r.warnings
 
 
+def test_password_inquiry_finds_password_faq_first():
+    # 이전에는 "어떻게 ~나요" 말투가 겹친 '회원 탈퇴' FAQ가 1순위로 나왔다
+    r = copilot.analyze("로그인하려는데 비밀번호가 기억이 안 나요 어떻게 찾나요")
+    assert r.faqs[0].id == "FAQ-002"
+    assert "비밀번호 찾기" in r.answer_draft
+
+
+def test_category_probs_raise_faqs_of_likely_category():
+    query = "로그인하려는데 비밀번호가 기억이 안 나요 어떻게 찾나요"
+    plain = copilot.retriever.search(query, top_k=1)
+    weighted = copilot.retriever.search(query, top_k=1, category_probs={"계정·보안": 0.9, "기타": 0.02})
+    assert plain[0].id == "FAQ-020"  # 분류 정보가 없으면 말투가 겹친 FAQ가 이긴다
+    assert weighted[0].id == "FAQ-002"
+
+
 def test_brand_specific_faq_and_greeting():
     brands = tickets.load_brands()
     mobile = copilot.analyze("앱스토어에서 산 패키지 환불받고 싶어요", brand=brands["starfall_mobile"])

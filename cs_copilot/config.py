@@ -6,7 +6,8 @@ DATA_DIR = ROOT / "data"
 FAQ_PATH = DATA_DIR / "faq.json"
 BRANDS_PATH = DATA_DIR / "brands.json"  # 브랜드 정의
 FORMS_PATH = DATA_DIR / "forms.json"    # 문의 양식과 양식별 입력 항목
-RETRIEVAL_EVAL_PATH = DATA_DIR / "retrieval_eval.json"
+RETRIEVAL_EVAL_PATH = DATA_DIR / "retrieval_eval.json"                  # FAQ 질문형 질의 (짧고 FAQ 제목과 비슷)
+RETRIEVAL_TICKET_EVAL_PATH = DATA_DIR / "retrieval_eval_tickets.json"   # 고객 문의형 질의 (실제 문의 말투)
 REPORTS_DIR = ROOT / "reports"
 
 # 학습 데이터: build_dataset.py가 원본 파일들을 검증·병합하고 티켓 형식으로 만들어 TRAIN_PATH에 저장한다.

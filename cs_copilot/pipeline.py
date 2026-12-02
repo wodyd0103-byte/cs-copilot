@@ -58,7 +58,8 @@ class CSCopilot:
         text = text.strip()
         brand_name = brand["name"] if brand else GAME_NAME
         pred = self.classifier.predict(text)
-        faqs = self.retriever.search(text, top_k=3, category=pred.category, brand=brand["id"] if brand else None)
+        faqs = self.retriever.search(text, top_k=3, brand=brand["id"] if brand else None,
+                                     category_probs=pred.category_probs)
         f_score = rules.frustration_score(text)
 
         result = AnalysisResult(
